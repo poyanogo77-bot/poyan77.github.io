@@ -1,1 +1,363 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>چت‌بات هوشمند</title>
+<script src="https://js.puter.com/v2/"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,sans-serif}
+body{background:#0b1220;color:#e2e8f0;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{padding:10px 12px;background:#131c31;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header h1{font-size:15px;flex:1}
+.pill{background:#1e293b;padding:6px 10px;border-radius:20px;font-size:13px}
+.pill b{color:#22c55e}
+button{border:none;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+#menuBtn{background:#1e293b;color:#fff;font-size:18px;padding:6px 10px}
+#plansBtn{background:#f59e0b;color:#1a1a1a;font-weight:bold}
+select{background:#1e293b;color:#fff;border:none;border-radius:8px;padding:8px}
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;line-height:1.9;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
+.user{background:#2563eb;align-self:flex-start}
+.bot{background:#1b2740;align-self:flex-end}
+.msg img{max-width:100%;border-radius:10px;display:block;margin-top:6px}
+footer{display:flex;gap:8px;padding:10px;background:#131c31;align-items:flex-end}
+textarea{flex:1;height:46px;padding:10px;border:none;border-radius:10px;resize:none;background:#1e293b;color:#fff;font-size:15px}
+#send{background:#22c55e;color:#fff;font-weight:bold}
+#imgBtn{background:#1e293b;color:#fff;font-size:18px;padding:10px 12px}
+#imgBtn.on{background:#a855f7;color:#fff}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9;overflow-y:auto;padding:20px}
+.sheet{background:#131c31;max-width:420px;margin:0 auto;border-radius:16px;padding:20px}
+.sheet h2{font-size:19px;margin-bottom:6px;text-align:center}
+.sheet p.sub{font-size:13px;color:#94a3b8;text-align:center;margin-bottom:16px}
+.plan{background:#1b2740;border-radius:12px;padding:14px;margin-bottom:10px;border:2px solid transparent}
+.plan.best{border-color:#f59e0b}
+.plan h3{font-size:16px;margin-bottom:4px}
+.plan .price{color:#22c55e;font-size:18px;font-weight:bold;margin:6px 0}
+.plan ul{list-style:none;font-size:13px;color:#cbd5e1;line-height:2}
+.buy{background:#2563eb;color:#fff;width:100%;margin-top:10px;padding:10px}
+.codebox{margin-top:16px;border-top:1px solid #334155;padding-top:14px}
+.codebox input{width:100%;padding:10px;border:none;border-radius:8px;background:#1e293b;color:#fff;margin-bottom:8px;text-align:center}
+#closeBtn{background:#475569;color:#fff;width:100%;margin-top:12px}
+#drawer{position:fixed;top:0;right:-280px;width:280px;height:100%;background:#131c31;z-index:11;transition:right .25s;display:flex;flex-direction:column;padding:14px}
+#drawer.open{right:0}
+#drawerBg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10}
+#newChat{background:#22c55e;color:#fff;width:100%;font-weight:bold;margin-bottom:12px}
+#chatList{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.citem{background:#1b2740;border-radius:10px;padding:10px;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.citem.active{background:#2563eb}
+.citem span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.citem .del{background:transparent;color:#f87171;padding:2px 6px;font-size:16px}
+</style>
+</head>
+<body>
 
+<header>
+  <button id="menuBtn">☰</button>
+  <h1>🤖 چت‌بات هوشمند</h1>
+  <span class="pill">کردیت: <b id="creditNum">10</b></span>
+  <select id="model">
+    <option value="openai/gpt-5.5">ChatGPT</option>
+    <option value="anthropic/claude-opus-5-5">Claude</option>
+    <option value="google/gemini-3.8-flash">Gemini</option>
+    <option value="x-ai/grok-4.7">Grok</option>
+  </select>
+  <button id="plansBtn">خرید کردیت</button>
+</header>
+
+<div id="chat"></div>
+
+<footer>
+  <button id="imgBtn" title="ساخت عکس">🖼</button>
+  <textarea id="input" placeholder="پیامت رو بنویس..."></textarea>
+  <button id="send">ارسال</button>
+</footer>
+
+<div id="drawerBg"></div>
+<div id="drawer">
+  <button id="newChat">+ چت جدید</button>
+  <div id="chatList"></div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="sheet">
+    <h2>اشتراک‌ها و کردیت</h2>
+    <p class="sub">هر پیام ۱ کردیت • هر عکس ۵ کردیت • کردیت خریداری‌شده منقضی نمی‌شود</p>
+
+    <div class="plan">
+      <h3>🥉 برنزی</h3>
+      <div class="price">۳۹,۰۰۰ تومان</div>
+      <ul>
+        <li>✅ ۵۰۰ کردیت</li>
+        <li>✅ همه مدل‌ها + ساخت عکس</li>
+      </ul>
+      <button class="buy" data-plan="برنزی ۳۹ هزار تومان">خرید</button>
+    </div>
+
+    <div class="plan best">
+      <h3>🥈 نقره‌ای — پرفروش‌ترین</h3>
+      <div class="price">۸۹,۰۰۰ تومان</div>
+      <ul>
+        <li>✅ ۱۵۰۰ کردیت</li>
+        <li>✅ همه مدل‌ها + ساخت عکس</li>
+        <li>✅ پشتیبانی تلگرام</li>
+      </ul>
+      <button class="buy" data-plan="نقره‌ای ۸۹ هزار تومان">خرید</button>
+    </div>
+
+    <div class="plan">
+      <h3>🥇 طلایی</h3>
+      <div class="price">۱۶۹,۰۰۰ تومان</div>
+      <ul>
+        <li>✅ ۴۰۰۰ کردیت</li>
+        <li>✅ همه مدل‌ها + ساخت عکس</li>
+        <li>✅ پشتیبانی اولویت‌دار</li>
+      </ul>
+      <button class="buy" data-plan="طلایی ۱۶۹ هزار تومان">خرید</button>
+    </div>
+
+    <div class="codebox">
+      <p class="sub">کد فعال‌سازی داری؟ اینجا وارد کن:</p>
+      <input id="codeInput" placeholder="مثلا: AB12CD">
+      <button class="buy" id="codeBtn">فعال‌سازی</button>
+    </div>
+
+    <button id="closeBtn">بستن</button>
+  </div>
+</div>
+
+<script>
+/* ============ تنظیمات — فقط این خط‌ها رو عوض کن ============ */
+const TELEGRAM_ID = "poyan_oGo";
+const DAILY_FREE  = 15;
+const IMG_COST    = 5;
+const IMG_MODEL   = "gemini-3.1-flash-image";
+const CODES = {};
+/* ========================================================= */
+
+const todayStr = () => new Date().toISOString().slice(0,10);
+
+function getData(){
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem("botData")) || {}; } catch(e){ d = {}; }
+  if (d.day !== todayStr()) { d.day = todayStr(); d.free = DAILY_FREE; }
+  if (typeof d.paid !== "number") d.paid = 0;
+  if (!Array.isArray(d.usedCodes)) d.usedCodes = [];
+  return d;
+}
+function saveData(d){ localStorage.setItem("botData", JSON.stringify(d)); showCredits(); }
+function showCredits(){
+  const d = getData();
+  document.getElementById("creditNum").textContent = d.free + d.paid;
+}
+function spend(n){
+  const d = getData();
+  let left = n;
+  while (left > 0 && d.free > 0){ d.free--; left--; }
+  while (left > 0 && d.paid > 0){ d.paid--; left--; }
+  saveData(d);
+}
+function balance(){ const d = getData(); return d.free + d.paid; }
+
+/* ---------- مدیریت چت‌ها ---------- */
+function getChats(){
+  try { return JSON.parse(localStorage.getItem("chats")) || []; } catch(e){ return []; }
+}
+function saveChats(c){
+  try { localStorage.setItem("chats", JSON.stringify(c)); } catch(e){}
+}
+let chats = getChats();
+let currentId = localStorage.getItem("currentId");
+
+if (!chats.length){ newChat(); }
+if (!chats.find(c => c.id === currentId)) currentId = chats[0].id;
+
+function current(){ return chats.find(c => c.id === currentId); }
+
+function newChat(){
+  const c = { id: "c" + Date.now(), title: "چت جدید", msgs: [] };
+  chats.unshift(c);
+  currentId = c.id;
+  localStorage.setItem("currentId", currentId);
+  saveChats(chats);
+  if (document.getElementById("chat")) { renderChat(); renderList(); }
+}
+
+function renderList(){
+  const list = document.getElementById("chatList");
+  list.innerHTML = "";
+  chats.forEach(c => {
+    const el = document.createElement("div");
+    el.className = "citem" + (c.id === currentId ? " active" : "");
+    const t = document.createElement("span");
+    t.textContent = c.title;
+    const del = document.createElement("button");
+    del.className = "del";
+    del.textContent = "✕";
+    del.onclick = e => {
+      e.stopPropagation();
+      if (!confirm("این چت حذف بشه؟")) return;
+      chats = chats.filter(x => x.id !== c.id);
+      if (!chats.length) newChat();
+      if (currentId === c.id) currentId = chats[0].id;
+      localStorage.setItem("currentId", currentId);
+      saveChats(chats); renderChat(); renderList();
+    };
+    el.onclick = () => {
+      currentId = c.id;
+      localStorage.setItem("currentId", currentId);
+      renderChat(); renderList(); closeDrawer();
+    };
+    el.appendChild(t); el.appendChild(del);
+    list.appendChild(el);
+  });
+}
+
+const chatBox = document.getElementById("chat");
+
+function bubble(text, who, imgSrc){
+  const el = document.createElement("div");
+  el.className = "msg " + who;
+  if (text) el.textContent = text;
+  if (imgSrc){
+    const im = document.createElement("img");
+    im.src = imgSrc;
+    el.appendChild(im);
+  }
+  chatBox.appendChild(el);
+  chatBox.scrollTop = chatBox.scrollHeight;
+  return el;
+}
+
+function renderChat(){
+  chatBox.innerHTML = "";
+  const c = current();
+  if (!c.msgs.length){
+    bubble("سلام 👋\nهر روز " + DAILY_FREE + " کردیت رایگان داری.\nهر پیام ۱ کردیت • هر عکس " + IMG_COST + " کردیت.\n\nبرای ساخت عکس، دکمه 🖼 پایین رو بزن.", "bot");
+    return;
+  }
+  c.msgs.forEach(m => bubble(m.content, m.role === "user" ? "user" : "bot", m.img));
+}
+
+/* ---------- حالت عکس ---------- */
+let imgMode = false;
+const imgBtn = document.getElementById("imgBtn");
+const input = document.getElementById("input");
+imgBtn.onclick = () => {
+  imgMode = !imgMode;
+  imgBtn.classList.toggle("on", imgMode);
+  input.placeholder = imgMode ? "عکسی که می‌خوای رو توصیف کن..." : "پیامت رو بنویس...";
+};
+
+/* ---------- ارسال ---------- */
+const sendBtn = document.getElementById("send");
+
+async function send(){
+  const text = input.value.trim();
+  if (!text) return;
+
+  const cost = imgMode ? IMG_COST : 1;
+  if (balance() < cost){
+    bubble("⛔ کردیتت کافی نیست.\nفردا " + DAILY_FREE + " کردیت رایگان جدید می‌گیری، یا از دکمه «خرید کردیت» بالا اقدام کن.", "bot");
+    document.getElementById("overlay").style.display = "block";
+    return;
+  }
+
+  const c = current();
+  input.value = "";
+  bubble(text, "user");
+  c.msgs.push({ role:"user", content:text });
+  if (c.title === "چت جدید"){
+    c.title = text.slice(0, 25);
+    renderList();
+  }
+
+  sendBtn.disabled = true;
+
+  if (imgMode){
+    const box = bubble("🎨 در حال ساخت عکس...", "bot");
+    try{
+      const image = await puter.ai.txt2img(text, { model: IMG_MODEL });
+      const src = image.src || image.toString();
+      box.textContent = "";
+      const im = document.createElement("img");
+      im.src = src;
+      box.appendChild(im);
+      c.msgs.push({ role:"assistant", content:"", img: src });
+      spend(IMG_COST);
+    } catch(err){
+      box.textContent = "❌ ساخت عکس نشد: " + (err && err.message ? err.message : "دوباره امتحان کن.");
+      c.msgs.pop();
+    }
+  } else {
+    const box = bubble("در حال نوشتن...", "bot");
+    try{
+      const hist = c.msgs.filter(m => !m.img).map(m => ({ role:m.role, content:m.content }));
+      const res = await puter.ai.chat(hist, { model: document.getElementById("model").value, stream:true });
+      let full = "";
+      box.textContent = "";
+      for await (const p of res){
+        if (p && p.text){
+          full += p.text;
+          box.textContent = full;
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }
+      }
+      c.msgs.push({ role:"assistant", content:full });
+      spend(1);
+    } catch(err){
+      box.textContent = "❌ خطا: " + (err && err.message ? err.message : "یه مدل دیگه رو امتحان کن.");
+      c.msgs.pop();
+    }
+  }
+
+  saveChats(chats);
+  sendBtn.disabled = false;
+}
+
+sendBtn.onclick = send;
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); send(); }
+});
+
+/* ---------- منوی کناری ---------- */
+const drawer = document.getElementById("drawer");
+const drawerBg = document.getElementById("drawerBg");
+function closeDrawer(){ drawer.classList.remove("open"); drawerBg.style.display = "none"; }
+document.getElementById("menuBtn").onclick = () => {
+  drawer.classList.add("open"); drawerBg.style.display = "block";
+};
+drawerBg.onclick = closeDrawer;
+document.getElementById("newChat").onclick = () => { newChat(); closeDrawer(); };
+
+/* ---------- اشتراک و کد ---------- */
+document.getElementById("plansBtn").onclick = () => document.getElementById("overlay").style.display = "block";
+document.getElementById("closeBtn").onclick  = () => document.getElementById("overlay").style.display = "none";
+
+document.querySelectorAll(".buy[data-plan]").forEach(b => {
+  b.onclick = () => {
+    const msg = encodeURIComponent("سلام، می‌خوام اشتراک " + b.dataset.plan + " رو بخرم.");
+    window.open("https://t.me/" + TELEGRAM_ID + "?text=" + msg, "_blank");
+  };
+});
+
+document.getElementById("codeBtn").onclick = () => {
+  const el = document.getElementById("codeInput");
+  const code = el.value.trim().toUpperCase();
+  const d = getData();
+  if (!CODES[code]) { alert("❌ کد معتبر نیست."); return; }
+  if (d.usedCodes.includes(code)) { alert("⚠️ این کد قبلا استفاده شده."); return; }
+  d.paid += CODES[code];
+  d.usedCodes.push(code);
+  saveData(d);
+  el.value = "";
+  alert("✅ " + CODES[code] + " کردیت اضافه شد!");
+  document.getElementById("overlay").style.display = "none";
+};
+
+renderChat();
+renderList();
+showCredits();
+</script>
+</body>
+</html>
