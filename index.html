@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>چت‌بات هوشمند</title>
-<script src="https://js.puter.com/v2/"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -16,9 +15,6 @@ header h1{font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow
 button{border:none;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;color:#fff}
 #menuBtn,#profileBtn{background:#1e293b;font-size:17px;padding:6px 9px}
 #plansBtn{background:#f59e0b;color:#1a1a1a;font-weight:bold;font-size:12px;padding:7px 9px}
-#modelBar{padding:6px 10px;background:#0f172a;display:flex;gap:6px;align-items:center;flex-shrink:0}
-#modelBar label{font-size:12px;color:#94a3b8}
-select{flex:1;background:#1e293b;color:#fff;border:none;border-radius:8px;padding:7px;font-size:14px}
 #chat{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:10px 13px;border-radius:14px;line-height:1.9;white-space:pre-wrap;word-wrap:break-word;font-size:15px}
 .user{background:#2563eb;align-self:flex-start}
@@ -67,21 +63,11 @@ textarea{flex:1;min-height:44px;max-height:120px;padding:10px;border:none;border
 
 <header>
   <button id="menuBtn">☰</button>
-  <h1 id="siteTitle">🤖 چت‌بات هوشمند</h1>
-  <span class="pill">کردیت: <b id="creditNum">10</b></span>
+  <h1>🤖 چت‌بات هوشمند</h1>
+  <span class="pill">کردیت: <b id="creditNum">0</b></span>
   <button id="plansBtn">خرید</button>
   <button id="profileBtn">👤</button>
 </header>
-
-<div id="modelBar">
-  <label>مدل:</label>
-  <select id="model">
-    <option value="openai/gpt-5.5">ChatGPT</option>
-    <option value="anthropic/claude-opus-5-5">Claude</option>
-    <option value="google/gemini-3.8-flash">Gemini</option>
-    <option value="x-ai/grok-4.7">Grok</option>
-  </select>
-</div>
 
 <div id="chat"></div>
 
@@ -97,7 +83,6 @@ textarea{flex:1;min-height:44px;max-height:120px;padding:10px;border:none;border
   <div id="chatList"></div>
 </div>
 
-<!-- اشتراک‌ها -->
 <div class="overlay" id="overlay">
   <div class="sheet">
     <h2>اشتراک‌ها و کردیت</h2>
@@ -106,19 +91,19 @@ textarea{flex:1;min-height:44px;max-height:120px;padding:10px;border:none;border
     <div class="plan">
       <h3>🥉 برنزی</h3>
       <div class="price">۳۹,۰۰۰ تومان</div>
-      <ul><li>✅ ۵۰۰ کردیت</li><li>✅ همه مدل‌ها + ساخت عکس</li></ul>
+      <ul><li>✅ ۵۰۰ کردیت</li><li>✅ چت + ساخت عکس</li></ul>
       <button class="buy" data-plan="برنزی ۳۹ هزار تومان">خرید</button>
     </div>
     <div class="plan best">
       <h3>🥈 نقره‌ای — پرفروش‌ترین</h3>
       <div class="price">۸۹,۰۰۰ تومان</div>
-      <ul><li>✅ ۱۵۰۰ کردیت</li><li>✅ همه مدل‌ها + ساخت عکس</li><li>✅ پشتیبانی تلگرام</li></ul>
+      <ul><li>✅ ۱۵۰۰ کردیت</li><li>✅ چت + ساخت عکس</li><li>✅ پشتیبانی تلگرام</li></ul>
       <button class="buy" data-plan="نقره‌ای ۸۹ هزار تومان">خرید</button>
     </div>
     <div class="plan">
       <h3>🥇 طلایی</h3>
       <div class="price">۱۶۹,۰۰۰ تومان</div>
-      <ul><li>✅ ۴۰۰۰ کردیت</li><li>✅ همه مدل‌ها + ساخت عکس</li><li>✅ پشتیبانی اولویت‌دار</li></ul>
+      <ul><li>✅ ۴۰۰۰ کردیت</li><li>✅ چت + ساخت عکس</li><li>✅ پشتیبانی اولویت‌دار</li></ul>
       <button class="buy" data-plan="طلایی ۱۶۹ هزار تومان">خرید</button>
     </div>
 
@@ -131,7 +116,6 @@ textarea{flex:1;min-height:44px;max-height:120px;padding:10px;border:none;border
   </div>
 </div>
 
-<!-- پروفایل -->
 <div class="overlay" id="profileOverlay">
   <div class="sheet">
     <h2>پروفایل من</h2>
@@ -145,9 +129,6 @@ textarea{flex:1;min-height:44px;max-height:120px;padding:10px;border:none;border
 
     <button class="saveBtn" id="saveProfile">ذخیره</button>
 
-    <div class="info" id="accountInfo">در حال بررسی حساب...</div>
-    <button class="danger" id="signOutBtn" style="display:none">خروج از حساب Puter</button>
-
     <div class="info">
       کردیت رایگان امروز: <b id="pFree">0</b><br>
       کردیت خریداری‌شده: <b id="pPaid">0</b><br>
@@ -160,22 +141,25 @@ textarea{flex:1;min-height:44px;max-height:120px;padding:10px;border:none;border
 
 <script>
 /* ============ تنظیمات — فقط این خط‌ها رو عوض کن ============ */
+const API_URL     = "https://poyan-ai.atomymamd.workers.dev";
 const TELEGRAM_ID = "poyan_oGo";
-const DAILY_FREE  = 15;
+const DAILY_FREE  = 10;
 const IMG_COST    = 5;
-const IMG_MODEL   = "@cf/black-forest-labs/flux-1-schnell";
-const IMG_STEPS   = 2;
 const CODES = {};
 /* ========================================================= */
 
 const $ = id => document.getElementById(id);
-const todayStr = () => new Date().toISOString().slice(0,10);
+function todayStr(){
+  const n = new Date();
+  return n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate();
+}
 
 /* ---------- کردیت ---------- */
 function getData(){
   let d = {};
   try { d = JSON.parse(localStorage.getItem("botData")) || {}; } catch(e){ d = {}; }
   if (d.day !== todayStr()) { d.day = todayStr(); d.free = DAILY_FREE; }
+  if (typeof d.free !== "number") d.free = DAILY_FREE;
   if (typeof d.paid !== "number") d.paid = 0;
   if (!Array.isArray(d.usedCodes)) d.usedCodes = [];
   return d;
@@ -191,12 +175,32 @@ function spend(n){
   saveData(d);
 }
 
+/* ---------- ارتباط با سرور ---------- */
+async function callApi(payload){
+  let response;
+  try {
+    response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch(e){
+    throw new Error("اتصال به سرور برقرار نشد. اینترنتت رو چک کن و دوباره بفرست.");
+  }
+  let data = null;
+  try { data = await response.json(); } catch(e){}
+  if (!response.ok || !data || !data.ok){
+    throw new Error(data && data.error ? data.error : "سرویس پاسخ نداد (کد " + response.status + ").");
+  }
+  return data;
+}
+
 /* ---------- پروفایل ---------- */
 const AVATARS = ["😀","😎","🧑‍💻","👩‍🎓","🦊","🐱","🐼","🦁","🌟","🔥","🚀","🎨"];
 function getProfile(){
-  try { return JSON.parse(localStorage.getItem("profile")) || { name:"", avatar:"😀" }; } catch(e){ return { name:"", avatar:"😀" }; }
+  try { return JSON.parse(localStorage.getItem("profile")) || { name:"", avatar:"😀" }; }
+  catch(e){ return { name:"", avatar:"😀" }; }
 }
-function saveProfile(p){ localStorage.setItem("profile", JSON.stringify(p)); }
 let profile = getProfile();
 let pickedAvatar = profile.avatar;
 
@@ -211,27 +215,9 @@ function renderAvatars(){
     box.appendChild(s);
   });
 }
-function applyProfile(){
-  $("profileBtn").textContent = profile.avatar || "👤";
-}
-async function fillAccountInfo(){
-  const info = $("accountInfo");
-  const out = $("signOutBtn");
-  try{
-    if (puter.auth && puter.auth.isSignedIn && puter.auth.isSignedIn()){
-      const u = await puter.auth.getUser();
-      info.textContent = "حساب Puter: " + (u && u.username ? u.username : "متصل");
-      out.style.display = "block";
-    } else {
-      info.textContent = "هنوز به حساب Puter وصل نشدی. با اولین پیام ازت ورود می‌خواد.";
-      out.style.display = "none";
-    }
-  } catch(e){
-    info.textContent = "وضعیت حساب Puter مشخص نیست.";
-    out.style.display = "none";
-  }
-}
-function openProfile(){
+function applyProfile(){ $("profileBtn").textContent = profile.avatar || "👤"; }
+
+$("profileBtn").onclick = () => {
   pickedAvatar = profile.avatar;
   renderAvatars();
   $("nameInput").value = profile.name || "";
@@ -240,19 +226,13 @@ function openProfile(){
   $("pPaid").textContent = d.paid;
   $("pChats").textContent = chats.length;
   $("profileOverlay").style.display = "block";
-  fillAccountInfo();
-}
-$("profileBtn").onclick = openProfile;
+};
 $("saveProfile").onclick = () => {
   profile = { name: $("nameInput").value.trim().slice(0,20), avatar: pickedAvatar };
-  saveProfile(profile);
+  localStorage.setItem("profile", JSON.stringify(profile));
   applyProfile();
   renderChat();
   $("profileOverlay").style.display = "none";
-};
-$("signOutBtn").onclick = async () => {
-  try { await puter.auth.signOut(); } catch(e){}
-  fillAccountInfo();
 };
 $("wipeBtn").onclick = () => {
   if (!confirm("همه چت‌ها پاک بشن؟")) return;
@@ -263,11 +243,18 @@ $("wipeBtn").onclick = () => {
 
 /* ---------- مدیریت چت‌ها ---------- */
 function getChats(){ try { return JSON.parse(localStorage.getItem("chats")) || []; } catch(e){ return []; } }
+function dropOldestImage(){
+  for (let ci = chats.length - 1; ci >= 0; ci--){
+    for (const m of chats[ci].msgs){
+      if (m.img){ m.img = null; m.content = "🖼 (عکس قدیمی حذف شد تا حافظه پر نشه)"; return true; }
+    }
+  }
+  return false;
+}
 function saveChats(){
-  try { localStorage.setItem("chats", JSON.stringify(chats)); }
-  catch(e){
-    chats.forEach(c => c.msgs.forEach(m => { if (m.img) { m.img = null; m.content = m.content || "🖼 (عکس قدیمی حذف شد تا حافظه پر نشه)"; } }));
-    try { localStorage.setItem("chats", JSON.stringify(chats)); } catch(e2){}
+  for (let i = 0; i < 60; i++){
+    try { localStorage.setItem("chats", JSON.stringify(chats)); return; }
+    catch(e){ if (!dropOldestImage()) return; }
   }
 }
 let chats = getChats();
@@ -366,22 +353,16 @@ input.addEventListener("focus", () => setTimeout(scrollDown, 300));
 imgBtn.onclick = () => {
   imgMode = !imgMode;
   imgBtn.classList.toggle("on", imgMode);
-  input.placeholder = imgMode ? "عکسی که می‌خوای رو توصیف کن..." : "پیامت رو بنویس...";
+  input.placeholder = imgMode ? "عکس رو توصیف کن (انگلیسی بهتر جواب می‌ده)..." : "پیامت رو بنویس...";
   input.focus();
 };
-
-function errText(err){
-  const m = err ? String(err.message || err.code || err.error && err.error.message || "") : "";
-  if (m.includes("insufficient") || m.includes("402")) return "⛔ سهمیه‌ی حساب Puter شما تموم شده. کردیت سایت کم نشد.";
-  if (m.includes("moderation")) return "⛔ این درخواست توسط فیلتر محتوا رد شد. متن رو عوض کن.";
-  return "❌ خطا: " + (m || "دوباره امتحان کن یا مدل رو عوض کن.");
-}
 
 async function send(){
   const text = input.value.trim();
   if (!text || sendBtn.disabled) return;
 
-  const cost = imgMode ? IMG_COST : 1;
+  const isImg = imgMode;
+  const cost = isImg ? IMG_COST : 1;
   if (balance() < cost){
     bubble("⛔ کردیتت کافی نیست.\nفردا " + DAILY_FREE + " کردیت رایگان جدید می‌گیری، یا از دکمه «خرید» بالا اقدام کن.", "bot");
     $("overlay").style.display = "block";
@@ -392,47 +373,45 @@ async function send(){
   input.value = "";
   input.style.height = "auto";
   bubble(text, "user");
-  c.msgs.push({ role:"user", content:text });
+  c.msgs.push({ role:"user", content:text, skip:isImg });
   if (c.title === "چت جدید"){ c.title = text.slice(0, 25); renderList(); }
   saveChats();
 
   sendBtn.disabled = true;
   sendBtn.textContent = "...";
 
-  if (imgMode){
+  if (isImg){
     const box = bubble("🎨 در حال ساخت عکس...", "bot");
     try{
-      const image = await puter.ai.txt2img(text, { model: IMG_MODEL, steps: IMG_STEPS });
-      const src = image.src || String(image);
+      const data = await callApi({ type:"image", prompt:text });
       setBubbleText(box, "");
       const im = document.createElement("img");
-      im.src = src;
+      im.src = data.image;
       im.onload = scrollDown;
       box.appendChild(im);
-      c.msgs.push({ role:"assistant", content:"", img: src });
+      c.msgs.push({ role:"assistant", content:"", img:data.image, skip:true });
       spend(IMG_COST);
     } catch(err){
-      setBubbleText(box, errText(err));
+      setBubbleText(box, "❌ " + err.message + "\n(کردیت کم نشد)");
     }
   } else {
     const box = bubble("در حال نوشتن...", "bot");
     try{
-      const hist = c.msgs.filter(m => !m.img).map(m => ({ role:m.role, content:m.content }));
-      const res = await puter.ai.chat(hist, { model: $("model").value, stream:true });
-      let full = "";
-      setBubbleText(box, "");
-      for await (const p of res){
-        if (p && p.text){ full += p.text; setBubbleText(box, full); scrollDown(); }
-      }
-      if (!full) throw new Error("جوابی نیومد");
-      c.msgs.push({ role:"assistant", content:full });
+      const hist = c.msgs
+        .filter(m => !m.skip && !m.img && m.content)
+        .slice(-12)
+        .map(m => ({ role:m.role, content:m.content }));
+      const data = await callApi({ type:"chat", messages:hist });
+      setBubbleText(box, data.answer);
+      c.msgs.push({ role:"assistant", content:data.answer });
       spend(1);
     } catch(err){
-      setBubbleText(box, errText(err));
+      setBubbleText(box, "❌ " + err.message + "\n(کردیت کم نشد)");
     }
   }
 
   saveChats();
+  scrollDown();
   sendBtn.disabled = false;
   sendBtn.textContent = "ارسال";
 }
